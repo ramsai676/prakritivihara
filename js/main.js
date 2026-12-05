@@ -233,26 +233,50 @@
     $$('a[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa || 'Hello Prakriti Vihara!'); });
   }
 
-  /* ---------- home-page booking form -> WhatsApp ---------- */
+  /* ---------- home-page booking form -> Google Sheet + WhatsApp ---------- */
   const form = $('#bookingForm');
   if (form) {
-    const note = $('#formNote'), typeSel = $('#type');
+    const note = $('#formNote'), typeSel = $('#type'), btn = form.querySelector('button[type=submit]');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const v = (id) => ($('#' + id).value || '').trim();
+      if (v('phone').replace(/\D/g, '').length < 10) { $('#phone').setCustomValidity('Please enter a 10-digit mobile number'); form.reportValidity(); $('#phone').setCustomValidity(''); return; }
       const lines = ['Hello Prakriti Vihara! I would like to book a visit.', '',
         'Name: ' + v('name'), 'Phone: ' + v('phone'), 'Visit type: ' + v('type')];
       if (v('people')) lines.push('Guests: ' + v('people'));
       if (v('date')) lines.push('Preferred date: ' + fmtDate(v('date'), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
       if (v('msg')) lines.push('Message: ' + v('msg'));
+      // WhatsApp first, inside the tap, so phones don't block it
       window.open(waLink(lines.join('\n')), '_blank', 'noopener');
       note.hidden = false;
+      note.textContent = 'WhatsApp opened with your request. Just press send.';
+      if (!CFG.sheetApi) return;
+      btn.disabled = true;
+      fetch(CFG.sheetApi, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true,
+        body: JSON.stringify({ action: 'booking', name: v('name'), phone: v('phone'), guests: v('people'),
+          date: v('date'), type: v('type'), message: v('msg'), website: v('bk_website') })
+      }).then((r) => r.json()).then((r) => {
+        if (r.ok) note.innerHTML = '<b>Request saved</b> (ref ' + esc(r.id) + '). WhatsApp opened too; press send there for the quickest reply.';
+      }).catch(() => { /* WhatsApp already has the details */ })
+        .finally(() => { btn.disabled = false; });
     });
     $$('a[data-type]').forEach((a) => a.addEventListener('click', () => {
       Array.prototype.forEach.call(typeSel.options, (o) => { if (o.text === a.dataset.type) typeSel.value = o.value; });
     }));
   }
+
+  /* ---------- "swipe" hint under side-scrolling rows (phones) ---------- */
+  function addSwipeHints() {
+    $$('.prog__grid, .day__steps, .bento, .why__grid, .gallery__grid, .events__grid').forEach((g) => {
+      if (g.nextElementSibling && g.nextElementSibling.classList.contains('swipe-hint')) return;
+      if (g.children.length < 2) return;
+      g.insertAdjacentHTML('afterend', '<p class="swipe-hint" aria-hidden="true">Swipe <i></i></p>');
+    });
+  }
+  addSwipeHints();
+  document.addEventListener('pv:live', addSwipeHints);
 
   const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
   onScroll();

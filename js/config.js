@@ -8,6 +8,6 @@
    whatsapp : the farm's WhatsApp number, country code first, no +.
    ============================================================ */
 window.PV_CONFIG = {
-  sheetApi: '',
+  sheetApi: 'https://script.google.com/macros/s/AKfycbwXTlZ7eNlKsTsyacWFoo8oPcsfMGLW8MhVhafT7z4PkUWbwKwDkpWqXfeFfTMh_nyw/exec',
   whatsapp: '916303147436'
 };

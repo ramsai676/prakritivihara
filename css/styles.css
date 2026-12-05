@@ -698,3 +698,122 @@ h2 em,h1 em{font-style:italic;font-weight:400;color:var(--earth)}
 .hero__inner{position:relative;z-index:2}
 /* slide-in reveals start off to the side: never let them widen the page */
 html,body{overflow-x:clip}
+
+/* ============================================================
+   Compact layout (all devices): less scrolling, same content
+   ============================================================ */
+.section{padding:clamp(56px,7vw,96px) 0}
+.day{padding-top:clamp(84px,9vw,120px);padding-bottom:clamp(84px,9vw,120px)}
+.section__head{margin-bottom:clamp(28px,4vw,48px)}
+.prog__img{aspect-ratio:16/11}
+.prog__body{padding:20px 22px 22px}
+.bento{grid-auto-rows:210px}
+.day__steps figure{width:150px;height:150px}
+.day__steps::before{top:75px}
+.model__media img,.model__frame{aspect-ratio:4/4.3}
+.model__frame img{aspect-ratio:auto;height:100%}
+.layers li{padding:11px 18px}
+.model__text>p{margin:16px 0 22px}
+.layers{margin-bottom:26px}
+.food__media img{aspect-ratio:16/12}
+.gallery__grid{grid-auto-rows:180px}
+.more__line{max-width:760px;margin:34px auto 0;text-align:center;color:var(--ink-2)}
+.more__line .script{font-size:1.6rem;color:var(--earth);margin-right:6px}
+.letter{max-width:330px;justify-self:center}
+.why__card{padding:24px 24px}
+.why__ic{width:50px;height:50px;margin-bottom:14px}
+.faq summary{padding:16px 54px 16px 22px}
+
+@media(max-width:960px){
+  .about__media{max-width:520px;margin:0 auto;aspect-ratio:1/.82}
+  .model__media{max-width:none}
+  .model__media img,.model__frame{aspect-ratio:16/10;border-radius:var(--r)}
+  .model__caption{bottom:-14px}
+  .food__media img{aspect-ratio:16/10}
+}
+
+/* ---------- phones: side-swipe rows instead of tall stacks ---------- */
+@media(max-width:600px){
+  .section{padding:52px 0}
+  .day{padding:72px 0}
+  .section__head{margin-bottom:24px}
+  .section__lead{font-size:.95rem}
+  h2{font-size:clamp(2rem,8.6vw,2.5rem)}
+
+  .prog__grid,.day__steps,.bento,.why__grid,.gallery__grid,.events__grid{
+    display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+    margin:0 -20px;padding:4px 20px 16px;scroll-padding:0 20px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;grid-template-columns:none;grid-auto-rows:auto}
+  .prog__grid::-webkit-scrollbar,.day__steps::-webkit-scrollbar,.bento::-webkit-scrollbar,.why__grid::-webkit-scrollbar,.gallery__grid::-webkit-scrollbar,.events__grid::-webkit-scrollbar{display:none}
+  .prog__grid>*,.why__grid>*,.events__grid>*{flex:0 0 82%;scroll-snap-align:start}
+  .day__steps>li{flex:0 0 56%;scroll-snap-align:start}
+  .day__steps figure{width:120px;height:120px}
+  .bento>.tile,.bento>.tile--big{flex:0 0 74%;height:250px;scroll-snap-align:start}
+  .gallery__grid>.g{flex:0 0 68%;height:220px;scroll-snap-align:start}
+  .gallery__grid>.g--wide{flex-basis:86%}
+  /* cards inside a swipe row are shown straight away (no fade-in while off to the side) */
+  .motion .prog__grid>.reveal,.motion .day__steps>.reveal,.motion .bento>.reveal,.motion .why__grid>.reveal,.motion .events__grid>.reveal,
+  .prog__grid>.reveal,.day__steps>.reveal,.bento>.reveal,.why__grid>.reveal,.events__grid>.reveal{opacity:1!important;transform:none!important}
+  .swipe-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);margin-top:6px}
+  .day .swipe-hint{color:var(--sun)}
+  .swipe-hint i{display:inline-block;width:26px;height:2px;background:currentColor;border-radius:2px;position:relative}
+  .swipe-hint i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left:6px solid currentColor;border-right:0}
+  .motion .swipe-hint i{animation:hintNudge 1.6s ease-in-out infinite}
+  @keyframes hintNudge{50%{translate:6px 0}}
+
+  .tile figcaption span,.tile p{display:none}
+  .tile h3,.tile--big h3{font-size:1.25rem}
+  .about__media{aspect-ratio:1/.78}
+  .about__badge{width:84px;height:84px}
+  .about__badge img{width:72px;height:72px}
+  .about__text p{font-size:.95rem}
+  .about__stats{margin-top:22px}
+  .layers li{padding:9px 14px;gap:12px}
+  .layers strong{font-size:1.02rem}
+  .layers em{font-size:.78rem}
+  .food__chip{position:static;max-width:none;margin-top:-30px;margin-left:14px;margin-right:14px;position:relative;font-size:.95rem;padding:14px 16px}
+  .food__text p:not(.lead){display:none}
+  .reviews__grid{gap:22px}
+  .review-second{display:none}
+  .letter{max-width:220px}
+  .visit__notes{display:none}
+  .visit__intro .lead{margin-bottom:18px}
+  .direct-row{grid-template-columns:1fr 1fr!important;gap:10px}
+  .direct{padding:12px}
+  .direct__icon{display:none}
+  .visit__form .field-row{grid-template-columns:1fr 1fr!important;gap:10px}
+  .more__line{font-size:.9rem;margin-top:22px}
+  .footer{padding-top:44px}
+  .footer__grid{grid-template-columns:1fr 1fr!important;gap:26px 18px}
+  .footer__brand{grid-column:1/-1}
+  .marquee{padding:12px 0}
+  .marquee span{font-size:1.1rem}
+
+  /* school page */
+  .how__steps{gap:14px}
+  .how__steps li{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;padding:0}
+  .how__steps span{width:52px;height:52px;font-size:1.4rem;margin:0;grid-row:span 2;box-shadow:none}
+  .how__steps h3{font-size:1.15rem;margin:4px 0 2px}
+  .how__steps p{margin:0;font-size:.9rem}
+  .reg__form .field-row{grid-template-columns:1fr 1fr!important;gap:10px}
+  .reg__form .field-row--3{grid-template-columns:1fr 1fr 1fr!important}
+  .reg__form h3{font-size:1.6rem;margin-bottom:14px}
+  .reg__small{display:none}
+  .river img{height:120px;width:170px}
+  .faq summary{font-size:1.05rem;padding:14px 48px 14px 18px}
+}
+@media(max-width:600px){.food__chip{left:auto;bottom:auto}}
+@media(min-width:601px){.swipe-hint{display:none}}
+@media(min-width:961px){
+  .gallery__grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:190px}
+  .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:230px}
+  .model__grid{grid-template-columns:.8fr 1.2fr}
+}
+@media(max-width:600px){
+  .about__text .lead+p{display:none}
+  .food__tags{display:none}
+  .model__media img,.model__frame{aspect-ratio:16/9}
+  .model__caption{display:none}
+  .visit__form textarea{min-height:0;height:72px}
+}
+@media(min-width:961px){.gallery__grid,.bento{grid-auto-flow:dense}}
